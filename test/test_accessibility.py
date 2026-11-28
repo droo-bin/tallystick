@@ -128,12 +128,12 @@ class KeyboardTests(BrowserTest):
         self.assertIn("any three pieces show the way, but two pieces show nothing", text)
         self.assertIn("Nothing leaves your device", text)
 
-    def test_offline_promise_leads_the_welcome_screen_and_links_to_the_details(self):
+    def test_offline_promise_leads_the_welcome_screen_and_the_details_open_below(self):
         page = self.creator().page
         self.assertIn("Everything stays on your device", page.inner_text(".private"))
-        page.get_by_role("link", name="How your envelopes are protected").press("Enter")
+        self.assertEqual(page.get_by_text("How your envelopes are protected", exact=True).count(), 1)
+        page.locator("#how-safe summary").press("Enter")
         self.assertTrue(page.locator("#how-safe").evaluate("d => d.open"))
-        self.assertEqual(focused(page)["text"], "How your envelopes are protected")
         first = page.locator("#how-safe .explain-body h3").first.inner_text()
         self.assertEqual(first, "Nothing leaves your device")
 
@@ -159,7 +159,7 @@ class KeyboardTests(BrowserTest):
 
     def test_terms_link_opens_the_disclaimer_and_moves_focus_to_it(self):
         page = self.creator().page
-        self.assertIn("Not a will or legal advice", page.inner_text(".legal-line"))
+        self.assertIn("Not a will or legal advice", page.inner_text(".foot-legal"))
         page.get_by_role("link", name="Read the terms").press("Enter")
         self.assertTrue(page.locator("#terms").evaluate("d => d.open"))
         self.assertEqual(focused(page)["text"], "Terms and disclaimer")
@@ -167,6 +167,51 @@ class KeyboardTests(BrowserTest):
         self.assertIn('provided "as is", without any warranty', text)
         self.assertIn("It is not a will", text)
         self.assertIn("As far as the law allows", text)
+
+
+class LayoutTests(BrowserTest):
+    """The step caption, the progress column and fields you can see the edges of."""
+
+    def creator(self, width):
+        return CreatorPage(self.new_page(self.new_context(viewport={"width": width, "height": 900})), app.single_file_url())
+
+    def test_each_step_says_where_you_are_above_its_heading(self):
+        creator = self.creator(1280).start("Sam Taylor").next()
+        self.assertEqual(creator.page.inner_text("#screen-2 .caption"), "Step 2 of 4")
+        self.assertEqual(creator.step_title, "Who should hold the cards?")
+
+    def test_wide_screens_show_progress_beside_the_form(self):
+        creator = self.creator(1280).start("Sam Taylor").next()
+        page = creator.page
+        self.assertTrue(page.is_visible("#side"))
+        self.assertEqual(page.inner_text("#progress [aria-current=step]").strip(), "2\nCard holders")
+        self.assertIn("(done)", page.locator("#progress li").first.text_content())
+        side, form = page.locator("#side").bounding_box(), page.locator("#screen-2").bounding_box()
+        self.assertGreater(side["x"], form["x"] + form["width"])
+
+    def test_progress_column_stays_out_of_the_way_on_small_screens_and_the_welcome(self):
+        self.assertFalse(self.creator(1280).page.is_visible("#side"))
+        self.assertFalse(self.creator(390).start("Sam Taylor").page.is_visible("#side"))
+
+    def test_stays_light_when_the_device_is_set_to_dark(self):
+        page = self.new_page(self.new_context(color_scheme="dark"))
+        CreatorPage(page, app.single_file_url())
+        self.assertEqual(page.evaluate("getComputedStyle(document.body).backgroundColor"), "rgb(245, 247, 242)")
+
+    def test_text_boxes_have_a_firm_visible_edge(self):
+        page = self.creator(1280).page
+        self.assertGreaterEqual(page.locator("#owner").evaluate("e => parseFloat(getComputedStyle(e).borderTopWidth)"), 2)
+
+
+class TermsLinkTests(BrowserTest):
+    def test_terms_are_one_tap_away_on_every_screen_size(self):
+        for width, where in ((1280, ".foot-legal"), (390, ".legal-line")):
+            with self.subTest(width=width):
+                page = CreatorPage(self.new_page(self.new_context(viewport={"width": width, "height": 900})), app.single_file_url()).page
+                self.assertEqual(page.get_by_role("link", name="Read the terms").count(), 1)
+                self.assertTrue(page.locator(where + " a").is_visible())
+                page.get_by_role("link", name="Read the terms").click()
+                self.assertTrue(page.locator("#terms").evaluate("d => d.open"))
 
 
 class SealedKeyboardTests(SealedHouseholdTest):

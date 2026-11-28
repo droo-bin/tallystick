@@ -22,7 +22,7 @@
 <body>
 <header class="top">
   <div class="top-in">
-    <span class="brand"><svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><rect x="6" y="3" width="7" height="22" rx="2" fill="var(--accent)"/><rect x="15" y="3" width="7" height="22" rx="2" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>Tallystick</span>
+    <span class="brand"><svg class="mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path class="mark-a" d="M7 1h5.5l-3 4.5 3 4.5-3 4.5 3 4.5-3 4.5 3 3.5H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6z"/><path class="mark-b" d="M15.5 1H21a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-5.5l-3-3.5 3-4.5-3-4.5 3-4.5-3-4.5 3-4.5z"/></svg>Tallystick</span>
     <div class="steps"><span id="steps" aria-live="polite"></span><ol class="notches" id="notches" aria-hidden="true"><li></li><li></li><li></li><li></li></ol></div>
   </div>
 </header>
@@ -44,39 +44,42 @@
     <p class="lede">Write down what your family would need to know, then seal it. It only opens when enough of the people you choose bring their cards together.</p>
     <div class="facts"><span>Free</span><span>Works offline</span><span>About 20 minutes</span></div>
   </div>
+  <svg class="hero-art" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+    <!-- Three cards fanned behind a sealed envelope: it opens when enough cards come together -->
+    <g transform="rotate(-18 150 230)"><rect class="card-a" x="104" y="38" width="92" height="132" rx="10"/><rect class="qr" x="122" y="58" width="56" height="56" rx="4"/><rect class="line" x="122" y="126" width="56" height="7" rx="3.5"/><rect class="line" x="122" y="142" width="38" height="7" rx="3.5"/></g><g transform="rotate(0 150 230)"><rect class="card-b" x="104" y="38" width="92" height="132" rx="10"/><rect class="qr" x="122" y="58" width="56" height="56" rx="4"/><rect class="line" x="122" y="126" width="56" height="7" rx="3.5"/><rect class="line" x="122" y="142" width="38" height="7" rx="3.5"/></g><g transform="rotate(18 150 230)"><rect class="card-c" x="104" y="38" width="92" height="132" rx="10"/><rect class="qr" x="122" y="58" width="56" height="56" rx="4"/><rect class="line" x="122" y="126" width="56" height="7" rx="3.5"/><rect class="line" x="122" y="142" width="38" height="7" rx="3.5"/></g>
+    <rect class="env" x="34" y="132" width="232" height="146" rx="12"/>
+    <path class="env-flap" d="M40 140 L150 214 L260 140"/>
+    <circle class="seal" cx="150" cy="212" r="26"/>
+    <rect class="seal-mark" x="139" y="199" width="6" height="26" rx="3"/><rect class="seal-mark" x="155" y="199" width="6" height="26" rx="3"/>
+  </svg>
   <div class="how-card">
   <h2 class="how-h" id="how-h">How it works</h2>
-  <p class="how-hint" aria-hidden="true">Point at a step to see an example</p>
   <ol class="how" aria-labelledby="how-h">
-    <li tabindex="0" aria-describedby="ex-write"><span class="tally" aria-hidden="true"><i></i></span><div><strong>Write it down</strong><span>Accounts, policies, wishes and where things are. Tap to add, skip what you don't know.</span>
+    <li aria-describedby="ex-write"><span class="step-n" aria-hidden="true">1</span><div><strong>Write it down</strong><span>Accounts, policies, wishes and where things are. Tap to add, skip what you don't know.</span>
       <button type="button" class="example-btn" aria-expanded="false" aria-controls="ex-write">See an example</button></div>
       <figure class="example" id="ex-write"><img src="%%EX_WRITE%%" width="520" height="560" alt="Example of filling in the Money section: Nationwide savings with a note, an ISA held with Vanguard and a mortgage with Halifax, with suggestions to tap for more."><figcaption>Tap a suggestion and add a detail or two.</figcaption></figure></li>
-    <li tabindex="0" aria-describedby="ex-card"><span class="tally" aria-hidden="true"><i></i><i></i></span><div><strong>Choose your card holders</strong><span>Each gets a card. No one can open it alone.</span>
+    <li aria-describedby="ex-card"><span class="step-n" aria-hidden="true">2</span><div><strong>Choose your card holders</strong><span>Each gets a card. No one can open it alone.</span>
       <button type="button" class="example-btn" aria-expanded="false" aria-controls="ex-card">See an example</button></div>
       <figure class="example" id="ex-card"><img src="%%EX_CARD%%" width="520" height="410" alt="Example of a printed card for Jo Smith: a QR code and a typed code for each envelope, saying any 2 of the 3 cards are needed and who holds the others."><figcaption>A card for Jo Smith. On its own it opens nothing.</figcaption></figure></li>
-    <li tabindex="0" aria-describedby="ex-envelope"><span class="tally" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>Seal it</strong><span>Keep copies anywhere. It opens when enough cards come together.</span>
+    <li aria-describedby="ex-envelope"><span class="step-n" aria-hidden="true">3</span><div><strong>Seal it</strong><span>Keep copies anywhere. It opens when enough cards come together.</span>
       <button type="button" class="example-btn" aria-expanded="false" aria-controls="ex-envelope">See an example</button></div>
       <figure class="example" id="ex-envelope"><img src="%%EX_ENVELOPE%%" width="520" height="618" alt="Example of a sealed envelope file opened in a browser: Affairs, left by Sam Taylor, asking for any 2 of the 3 card codes to open it."><figcaption>The envelope is one file that opens in any browser.</figcaption></figure></li>
   </ol>
   </div>
   <section class="private" aria-labelledby="private-h">
-    <svg class="private-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="4" width="22" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 21v-3a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="13" y="20" width="14" height="10" rx="2" fill="currentColor"/></svg>
-    <div>
-      <h2 id="private-h">Everything stays on your device</h2>
-      <p>Tallystick works completely offline. What you write is sealed here, in this browser, and is never uploaded. There's no account, no server and no tracking, so there's nowhere for it to go.</p>
-    </div>
-    <div class="private-side">
-      <ul class="private-points">
-        <li>Works with no internet</li>
-        <li>Nothing is ever uploaded</li>
-        <li>No account or sign-up</li>
-        <li>Even we can't open your envelopes</li>
-      </ul>
+    <h2 id="private-h">Everything stays on your device</h2>
+    <p class="private-lede">Tallystick works completely offline. What you write is sealed here, in this browser, and is never uploaded. There's no account, no server and no tracking, so there's nowhere for it to go.</p>
+    <ul class="private-points">
+      <li>Works with no internet</li>
+      <li>Nothing is ever uploaded</li>
+      <li>No account or sign-up</li>
+      <li>Even we can't open your envelopes</li>
+    </ul>
+    <div class="private-foot">
       <p class="net" id="net-status" role="status" aria-live="polite">Try it: switch on airplane mode and carry on. Everything still works.</p>
-      <a href="#how-safe" class="opens" data-opens="how-safe">How your envelopes are protected</a>
+      <p class="hint" id="draft-hint">Your answers are kept on this device as you go, so you can close this page and come back. They're deleted once you seal.</p>
     </div>
   </section>
-  <p class="hint" id="draft-hint">Your answers are kept on this device as you go, so you can close this page and come back. They're deleted once you seal.</p>
   <section class="panel" id="history" hidden aria-labelledby="history-h">
     <h2 id="history-h" tabindex="-1">Envelopes you've sealed</h2>
     <div class="history" id="history-list"></div>
@@ -92,9 +95,11 @@
 <!-- 1. Affairs -->
 <section class="screen" id="screen-1" hidden>
   <div class="intro">
-    <h1>Your affairs</h1>
+    <div><span class="caption">Step 1 of 4</span>
+    <h1>Your affairs</h1></div>
     <p class="lede">Tap what applies to you, then add a detail or two. Write where to find things, not passwords.</p>
   </div>
+  <p class="reassure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Take your time. Skip anything you don't know, and come back whenever you like: your answers are kept on this device as you go.</span></p>
   <div id="sections" style="display:flex;flex-direction:column;gap:10px"></div>
   <div class="panel">
     <div class="field"><span class="label">A note for whoever opens this <span class="hint">(optional)</span></span><div id="affairs-letter"></div></div>
@@ -106,7 +111,8 @@
 <!-- 2. People -->
 <section class="screen" id="screen-2" hidden>
   <div class="intro">
-    <h1>Who should hold the cards?</h1>
+    <div><span class="caption">Step 2 of 4</span>
+    <h1>Who should hold the cards?</h1></div>
     <p class="lede">Each person gets a card. No one can open your envelope alone: it takes several of them together.</p>
   </div>
   <details class="aside" open>
@@ -135,7 +141,8 @@
 <!-- 3. Extra envelopes -->
 <section class="screen" id="screen-3" hidden>
   <div class="intro">
-    <h1>Anything more private?</h1>
+    <div><span class="caption">Step 3 of 4</span>
+    <h1>Anything more private?</h1></div>
     <p class="lede">Most people only need one envelope. Add another for something meant for fewer people, like a letter to one person.</p>
   </div>
   <div id="extras" style="display:flex;flex-direction:column;gap:14px"></div>
@@ -145,7 +152,8 @@
 <!-- 4. Copies -->
 <section class="screen" id="screen-4" hidden>
   <div class="intro">
-    <h1>Where will you keep copies?</h1>
+    <div><span class="caption">Step 4 of 4</span>
+    <h1>Where will you keep copies?</h1></div>
     <p class="lede">Sealed envelopes are safe to copy anywhere: without the cards, nobody can read them. More places means they can't get lost.</p>
   </div>
   <div class="panel">
@@ -202,6 +210,11 @@
   </div>
 </section>
 
+<aside class="side" id="side" aria-labelledby="side-h">
+  <h2 id="side-h">Your progress</h2>
+  <ol class="progress" id="progress"></ol>
+  <p class="hint">Your answers are kept on this device as you go, so you can stop and come back.</p>
+</aside>
 <details class="explain" id="how-safe">
   <summary><h2>How your envelopes are protected</h2></summary>
   <div class="explain-body">
@@ -302,6 +315,7 @@
     <button type="button" class="ghost" id="back">Back</button>
     <span class="hint" id="foot-msg" role="status" aria-live="polite"></span>
     <button type="button" id="next" disabled aria-describedby="foot-msg">Start</button>
+    <p class="foot-legal">Free, with no warranty. Not a will or legal advice. <a href="#terms" class="terms-open">Read the terms</a></p>
   </div>
 </footer>
 
@@ -576,6 +590,20 @@ function photoPanel(si, sec, onChange){
 }
 
 /* ---------- screen 1: affairs ---------- */
+// A simple line icon for each section, in the same order as SECTIONS.
+var SECTION_ICONS = [
+  '<ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/><path d="M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
+  '<path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+  '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 13h18"/>',
+  '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+  '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.1c3 0 5.5 2.3 5.5 5.4"/>',
+  '<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>'
+];
+function sectionIcon(i){
+  var s = el('span', { 'class': 'sec-icon sec-i' + (i % 6 + 1), 'aria-hidden': 'true' });
+  s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + SECTION_ICONS[i % 6] + '</svg>';
+  return s;
+}
 function buildSections(){
   var host = $('sections');
   SECTIONS.forEach(function(sec, si){
@@ -587,7 +615,7 @@ function buildSections(){
       var pics = S.photos[si].length, parts = [];
       if (typed) parts.push(typed + (typed === 1 ? ' entry' : ' entries'));
       if (pics) parts.push(pics + (pics === 1 ? ' photo' : ' photos'));
-      dot.className = 'dot' + (parts.length ? ' on' : ''); count.textContent = parts.length ? parts.join(', ') : 'Not started';
+      dot.className = 'dot' + (parts.length ? ' on' : ''); count.className = 'count' + (parts.length ? ' started' : ''); count.textContent = parts.length ? parts.join(', ') : 'Not started';
       keptNote.hidden = !typed;
       keptNote.textContent = 'Your ' + typed + ' typed ' + (typed === 1 ? 'entry is' : 'entries are') + ' kept too.';
     }
@@ -637,7 +665,7 @@ function buildSections(){
     body.appendChild(form); body.appendChild(photos);
     setMode(S.mode[si]);
     refreshSection();
-    host.appendChild(el('details', { 'class': 'sec', open: si === 0 }, [el('summary', {}, [dot, el('h2', { 'class': 'sec-title', text: sec.heading }), count]), body]));
+    host.appendChild(el('details', { 'class': 'sec', open: si === 0 }, [el('summary', {}, [dot, sectionIcon(si), el('h2', { 'class': 'sec-title', text: sec.heading }), count]), body]));
   });
   $('affairs-letter').appendChild(richEditor('A note for whoever opens this', S.letter, function(h){ S.letter = h; }, 'Anything you’d like them to know first'));
   var redrawAffairs = bindFiles($('affairs-files'), $('affairs-filelist'), S.files);
@@ -937,11 +965,23 @@ function validate(){
   }
   $('next').disabled = !ok; $('foot-msg').textContent = msg;
 }
+// The progress column beside the form on wide screens: what's done, where you are, what's next.
+function drawProgress(step){
+  var list = $('progress'); list.innerHTML = '';
+  ['Your affairs', 'Card holders', 'More envelopes', 'Where copies go', 'Seal and hand out'].forEach(function(name, i){
+    var n = i + 1, state = n < step || step === 5 ? 'done' : n === step ? 'now' : 'todo';
+    var li = el('li', { 'class': state }, [el('span', { 'class': 'mark', 'aria-hidden': 'true', text: state === 'done' ? '\u2713' : String(n) }), el('span', { text: name }),
+      state === 'done' ? el('span', { 'class': 'vh', text: ' (done)' }) : null]);
+    if (state === 'now') li.setAttribute('aria-current', 'step');
+    list.appendChild(li);
+  });
+}
 function go(step){
   S.step = step;
   document.documentElement.setAttribute('data-step', step);
   for (var i = 0; i <= 5; i++) $('screen-' + i).hidden = i !== step;
-  $('steps').innerHTML = step === 0 || step > 4 ? '' : '<span class="t">' + TITLES[step] + '</span><span class="vh"> \u2014 step ' + step + ' of 4</span>';
+  $('steps').innerHTML = step === 0 || step > 4 ? '' : '<span class="n">Step ' + step + ' of 4</span><span class="t">' + TITLES[step] + '</span>';
+  drawProgress(step);
   Array.prototype.forEach.call($('notches').children, function(n, i){ n.className = i + 1 < step || step > 4 ? 'done' : i + 1 === step ? 'now' : ''; });
   $('notches').hidden = step === 0;
   $('back').hidden = step === 0 || step === 5;
@@ -1487,27 +1527,7 @@ function start(draft){
   if (resumed) showResumed(draft.savedAt);
   drawHistory().then(function(){ document.documentElement.setAttribute('data-ready', ''); });
 }
-// "See an example" on each How it works step: hover or focus shows it on desktop, a tap shows it inline elsewhere.
-// On wide screens with a mouse, each step is a tab stop that shows its example; otherwise the button is used instead.
-var hoverWide = window.matchMedia('(hover: hover) and (min-width: 960px)');
-function setStepTabs(){ Array.prototype.forEach.call(document.querySelectorAll('.how > li'), function(li){
-  if (hoverWide.matches) li.setAttribute('tabindex', '0'); else li.removeAttribute('tabindex'); }); }
-setStepTabs();
-if (hoverWide.addEventListener) hoverWide.addEventListener('change', setStepTabs);
-// Keep a step's example on screen: centred on the step, but never under the sticky top bar or the footer.
-function placeExample(li){
-  var fig = li.querySelector('.example'); if (!fig || !hoverWide.matches) return;
-  fig.style.setProperty('--nudge', '0px');
-  var r = fig.getBoundingClientRect(), bar = document.querySelector('.top'), foot = document.querySelector('.foot');
-  var min = (bar ? bar.getBoundingClientRect().bottom : 0) + 12;
-  var max = (foot && foot.offsetParent ? foot.getBoundingClientRect().top : window.innerHeight) - 12;
-  var shift = r.top < min ? min - r.top : r.bottom > max ? Math.max(min - r.top, max - r.bottom) : 0;
-  fig.style.setProperty('--nudge', Math.round(shift) + 'px');
-}
-Array.prototype.forEach.call(document.querySelectorAll('.how > li'), function(li){
-  li.addEventListener('mouseenter', function(){ placeExample(li); });
-  li.addEventListener('focus', function(){ placeExample(li); });
-});
+// "See an example" on each How it works step opens the example under it; Escape closes it.
 Array.prototype.forEach.call(document.querySelectorAll('.example-btn'), function(btn){
   btn.addEventListener('click', function(){
     var li = btn.closest('li'), open = !li.classList.contains('open');
@@ -1528,10 +1548,7 @@ function openSection(id){
   d.scrollIntoView({ behavior: 'smooth', block: 'start' });
   d.querySelector('summary').focus();
 }
-$('terms-link').addEventListener('click', function(e){ e.preventDefault(); openSection('terms'); });
-document.querySelectorAll('a[data-opens]').forEach(function(a){
-  a.addEventListener('click', function(e){ e.preventDefault(); openSection(a.getAttribute('data-opens')); });
-});
+document.querySelectorAll('#terms-link, .terms-open').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); openSection('terms'); }); });
 function showConnection(){
   $('net-status').textContent = navigator.onLine
     ? 'Try it: switch on airplane mode and carry on. Everything still works.'

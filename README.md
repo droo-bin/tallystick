@@ -65,7 +65,7 @@ drive both builds in a headless browser.
 | `test/test_saving_progress.py` | Surviving a refresh, Start over, and the history of sealed envelopes |
 | `test/test_recording.py` | Recording voice notes and videos in the browser, through to playing them in opened envelopes |
 | `test/test_media.py` | Voice notes and videos play while drafting and in opened envelopes |
-| `test/test_accessibility.py` | Keyboard use, focus, headings, names and announcements |
+| `test/test_accessibility.py` | Keyboard use, focus, headings, names, announcements, step captions and the progress column |
 | `test/test_installable_app.py` | Install metadata, offline use and phone layout |
 | `test/test_insecure_page.py` | A plain http:// page warns up front instead of failing at sealing |
 | `test/test_qr.py` | QR codes decode with an independent reader |
